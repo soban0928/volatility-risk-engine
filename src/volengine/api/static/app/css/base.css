@@ -1,0 +1,50 @@
+/* Element defaults, typography and accessibility utilities. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: 400 var(--fs-body) / var(--lh) var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: var(--fs-page); font-weight: 650; letter-spacing: -0.016em; line-height: 1.25; }
+h2 { font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.005em; }
+h3 { font-size: var(--fs-body); font-weight: 600; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+button, input, select { font: inherit; color: inherit; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+.small { font-size: var(--fs-label); }
+
+/* Focus: always visible for keyboard users. */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: var(--s3); top: -48px; z-index: 50;
+  background: var(--raised); color: var(--text); padding: var(--s2) var(--s3);
+  border: 1px solid var(--accent); border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: var(--s3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility research</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/dashboard/legacy/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Volatility forecasting, targeting and VaR</h1>
+    <p class="sub">Stored research results, read-only. <span id="prov"></span></p>
+  </div>
+  <div class="badge" id="badge">Development period</div>
+</header>
+
+<nav>
+  <a href="#findings">Findings</a><a href="#forecasts">Forecasts</a><a href="#backtest">Backtest</a>
+  <a href="#var">VaR</a><a href="#roles">Roles</a><a href="#limits">Limitations</a>
+  <a href="/docs" class="ext">API (Swagger)</a>
+</nav>
+
+<main>
+<section id="findings">
+  <h2 id="findings-title">Findings</h2>
+  <p class="warn" id="period-warn"></p>
+  <ol class="findings" id="findings-list"></ol>
+  <p class="unit" id="findings-prov"></p>
+  <div class="grid2">
+    <div><h3>Aggregate QLIKE, primary models (lower is better)</h3><div id="t-qlike" class="tbl"></div></div>
+    <div><h3>SPY strategies vs buy-and-hold, net</h3><div id="t-head" class="tbl"></div></div>
+  </div>
+</section>
+
+<section id="controls" class="controls">
+  <label>Period <select id="period"><option value="development">Development</option><option value="holdout">Holdout</option></select></label>
+  <label>Experiment <select id="experiment"><option>A</option><option>B</option></select></label>
+  <label>View <select id="view"><option>A</option><option value="B_on_A">B on A</option><option>B</option></select></label>
+  <label>Asset <select id="asset"></select></label>
+  <label>Model <select id="model"></select></label>
+  <label>VaR method <select id="method"><option value="fhs">FHS (empirical)</option><option value="normal">Normal</option><option value="hs">Historical simulation</option></select></label>
+  <span class="hint">Experiment applies to forecasts; view applies to evaluation, backtest and VaR (B on A: experiment B restricted to A's origins).</span>
+</section>
+
+<section id="forecasts">
+  <h2>Forecasts: actual vs predicted volatility</h2>
+  <p class="unit">Five-session realised volatility (t+1…t+5) vs forecast made after 16:15 ET on t; annualised decimals.</p>
+  <img id="c-forecast" alt="forecast chart">
+  <h3>Forecast accuracy, <span class="v-view"></span>, <span class="v-asset"></span></h3>
+  <div id="t-metrics" class="tbl"></div>
+  <h3>As-of lookup</h3>
+  <p class="unit">The most recent stored forecast at or before a date (never a later one).</p>
+  <label>Date <input type="date" id="asof"></label> <button id="asof-go">Look up</button>
+  <div id="t-asof" class="tbl"></div>
+</section>
+
+<section id="backtest">
+  <h2>Volatility targeting on SPY (10% target)</h2>
+  <p class="unit">Net of costs and financing. NAV starts at 1. Weights are fractions of NAV.</p>
+  <div class="grid2">
+    <img id="c-nav" alt="NAV"><img id="c-drawdown" alt="drawdown">
+    <img id="c-rolling_vol" alt="rolling volatility"><img id="c-exposure" alt="exposure">
+  </div>
+  <h3>Statistics and bootstrap intervals, view <span class="v-view"></span></h3>
+  <div id="t-stats" class="tbl"></div>
+  <h3>Crisis and recovery windows</h3>
+  <div id="t-windows" class="tbl"></div>
+</section>
+
+<section id="var">
+  <h2>One-day 95% VaR</h2>
+  <p class="unit">Breach when the simple return is below −VaR. Expected breach rate 5%.</p>
+  <img id="c-var" alt="VaR chart">
+  <h3>Coverage, <span class="v-asset"></span>, view <span class="v-view"></span></h3>
+  <div id="t-coverage" class="tbl"></div>
+  <h3>Crisis diagnostics</h3>
+  <div id="t-cuts" class="tbl"></div>
+</section>
+
+<section id="roles">
+  <h2>Primary vs robustness models</h2>
+  <p>The five primary models drive every headline result. Secondary and robustness variants are shown separately, on their own common origins, and never mixed with the primary tables.</p>
+  <div id="t-models" class="tbl"></div>
+  <h3>Robustness evaluation, view <span class="v-view"></span>, aggregate</h3>
+  <div id="t-robust" class="tbl"></div>
+</section>
+
+<section id="limits">
+  <h2>Limitations</h2>
+  <ul>
+    <li>The holdout (origins 2024-11-14 to 2026-11-06) is a reserved historical period, evaluated once; it is not a prospective test, and about two years gives little statistical power.</li>
+    <li>Single data source, daily closes; SPY is the only traded asset in the strategy backtest.</li>
+    <li>Coverage tests use asymptotic references; non-rejection is not proof of calibration.</li>
+    <li>Constant-exposure benchmarks use mean weights known only ex post.</li>
+    <li>Crisis windows are a small number of episodes; results there are descriptive.</li>
+    <li>Results depend on frozen modelling choices documented in the specification.</li>
+  </ul>
+  <p>Reference reports: <code>docs/EVALUATION.md</code>, <code>docs/BACKTESTING.md</code>, <code>docs/VAR.md</code>.</p>
+  <h3>Provenance</h3>
+  <div id="t-prov" class="tbl"></div>
+</section>
+</main>
+<footer>Read-only research application. Every number is loaded from stored artifacts via this API.</footer>
+<script src="/dashboard/legacy/app.js"></script>
+</body>
+</html>

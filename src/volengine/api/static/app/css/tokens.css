@@ -1,0 +1,96 @@
+/* Design tokens (docs/design/DESIGN_SYSTEM.md). Every colour, size and space used by the
+   dashboard comes from here; components never hard-code values. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-5.3.2/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-5.3.2/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-5.3.2/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: canvas < panel < raised. Separation comes from spacing and a 1 px border. */
+  --canvas: #0d1014;
+  --sidebar: #0f1317;
+  --panel: #15191f;
+  --raised: #1a1f26;
+  --border: #29313b;
+  --border-strong: #3a4450;
+
+  /* Text. Every meaningful text uses --text or --text-muted (>= 4.5:1 on all surfaces). */
+  --text: #dce2ea;        /* 13.5:1 on panel */
+  --text-muted: #8f9aa8;  /* 6.2:1 on panel, 5.8:1 on raised */
+  /* Non-text only: gridlines, dividers, disabled outlines (3.1:1). Never used for text. */
+  --faint: #4a5462;
+
+  /* Interaction. The accent marks selection, focus and links; it is never a data series. */
+  --accent: #5b9bd5;
+  --accent-strong: #7fb3e3;
+  --accent-bg: rgba(91, 155, 213, 0.16);
+  --focus: #7fb3e3;
+
+  /* Status: always paired with a text label. */
+  --ok: #4cbf8a;
+  --warn: #e0ad4f;
+  --fail: #ec7a7a;
+
+  /* Evaluation period. Development is neutral; the holdout is marked amber everywhere. */
+  --period-dev: #8f9aa8;
+  --period-holdout: #e0ad4f;
+  --period-holdout-bg: rgba(224, 173, 79, 0.12);
+
+  /* Model series (validated for CVD on #15191f; see DESIGN_SYSTEM.md). */
+  --m-xgb_full: #2f86e0;
+  --m-garch: #e8742a;
+  --m-har: #3cc3a0;
+  --m-ewma: #c9a2f7;
+  --m-rw: #9aa4b2;        /* baseline: neutral, dashed */
+  --m-buy_hold: #dce2ea;  /* benchmark: text ink, dotted */
+  --m-realised: #dce2ea;  /* realised volatility */
+
+  /* Type */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-label: 12px;   /* axis labels, captions, table meta */
+  --fs-table: 13px;   /* dense tables */
+  --fs-body: 14px;    /* interface text */
+  --fs-section: 15px; /* panel titles */
+  --fs-lead: 17px;    /* headline finding */
+  --fs-page: 23px;    /* page heading */
+  --fs-metric: 26px;  /* primary numbers */
+  --lh: 1.5;
+
+  /* Space: 4 px grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --sidebar-w: 232px;
+  --header-h: 60px;
+}

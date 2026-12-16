@@ -1,0 +1,83 @@
+/* View-specific layout. */
+
+/* Forecasting toolbar */
+.fc-toolbar { display: flex; flex-direction: column; gap: 10px; padding: var(--s4) var(--s5) var(--s3); border-bottom: 1px solid var(--border); }
+.fc-row { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.fc-row .control-label { min-width: 52px; }
+.legend-static { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; padding: 4px 10px 4px 0; margin-right: 2px; border-right: 1px solid var(--border); }
+.fc-chart-wrap { padding: var(--s3) var(--s3) 0 var(--s2); }
+.fc-chart { height: clamp(440px, 58vh, 640px); }
+.fc-foot { display: block; }
+
+/* ECharts tooltip content */
+.tt { min-width: 236px; }
+.tt-head { font-weight: 600; font-size: 13px; }
+.tt-head .muted { font-weight: 400; }
+.tt-sub { color: var(--text-muted); font-size: 12px; margin: 2px 0 8px; }
+.tt table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+.tt td { padding: 2px 0; white-space: nowrap; }
+.tt td.n { text-align: right; padding-left: 14px; }
+.tt td.muted { color: var(--text-muted); font-size: 12px; }
+.tt tr.tt-real td { padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+.tt-key { display: inline-block; width: 14px; height: 0; border-top: 2px solid; margin-right: 8px; vertical-align: middle; }
+
+.fc-push { flex: 1 1 auto; }
+
+/* Demo banner: on every page, impossible to miss */
+.demo-banner {
+  display: flex; gap: var(--s3); align-items: baseline; flex-wrap: wrap;
+  padding: 8px var(--s7);
+  background: repeating-linear-gradient(135deg, rgba(224, 173, 79, 0.16) 0 12px, rgba(224, 173, 79, 0.08) 12px 24px);
+  border-bottom: 1px solid var(--warn); color: var(--text); font-size: 13.5px;
+}
+@media (max-width: 1099px) { .demo-banner { padding-left: var(--s5); padding-right: var(--s5); } }
+@media (max-width: 640px) { .demo-banner { padding-left: var(--s3); padding-right: var(--s3); font-size: 12.5px; } }
+.demo-banner strong { color: var(--warn); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12.5px; }
+
+/* Heat tables (per-asset QLIKE, sensitivity grid) */
+table.heat td.n, table.heat-table td.n { font-variant-numeric: tabular-nums; }
+table.heat-table td.heat-cell { border-left: 1px solid var(--panel); }
+table.heat-table td.frozen { outline: 2px solid var(--text); outline-offset: -3px; font-weight: 600; }
+table.heat-table td.ruined { color: var(--fail); }
+.frozen-key { display: inline-block; width: 12px; height: 10px; border: 2px solid var(--text); vertical-align: -1px; }
+td .better, span.better { color: var(--text); font-weight: 600; }
+
+/* Backtest and VaR charts */
+.bt-chart { height: clamp(680px, 92vh, 860px); }
+.var-chart { height: clamp(360px, 46vh, 480px); }
+
+/* Methodology */
+.toc { position: sticky; top: calc(var(--header-h) + var(--s6)); align-self: start; }
+.toc ol { list-style: none; margin: var(--s2) 0 0; padding: 0; border-left: 1px solid var(--border); }
+.toc li a { display: block; padding: 5px var(--s3); color: var(--text-muted); font-size: 13.5px; }
+.toc li a:hover { color: var(--text); text-decoration: none; }
+.prose { max-width: 78ch; }
+.prose-section { padding: var(--s5) 0; border-top: 1px solid var(--border); scroll-margin-top: calc(var(--header-h) + var(--s5)); }
+.prose-section h2 { font-size: 17px; font-weight: 600; margin-bottom: var(--s3); }
+.prose p, .prose li { font-size: 14.5px; line-height: 1.65; }
+.prose p + p, .prose p + ul, .prose ul + p, .prose pre + p, .prose pre + ul, .prose table + p { margin-top: var(--s3); }
+.prose ul.plain-list li + li { margin-top: 8px; }
+pre.formula { margin: var(--s3) 0; padding: var(--s3) var(--s4); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow-x: auto; }
+pre.formula code { font-family: var(--font-mono); font-size: 13px; color: var(--text); }
+.prose table.data { margin: var(--s3) 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.span-9 { grid-column: span 9; } .span-3 { grid-column: span 3; }
+@media (max-width: 1279px) {
+  .span-9, .span-3 { grid-column: span 12; }
+  .toc { position: static; }
+}
+dl.kv-wide { grid-template-columns: minmax(140px, max-content) minmax(0, 1fr); }
+
+/* Heat cells: the shading fills the whole cell, not just the number */
+table.data td:has(> span.heat) { padding: 0; }
+table.data td > span.heat { display: block; padding: 7px var(--s3); }
+table.data td:last-child > span.heat { padding-right: var(--s5); }
+
+/* Analysis pages: evidence takes the full width (tables need it); the context panels that sit
+   beside it on wide reading layouts form a row beneath it instead. */
+.grid:is([data-testid=forecasting], [data-testid=comparison], [data-testid=backtesting], [data-testid=risk], [data-testid=robustness], [data-testid=provenance]) > .span-8 { grid-column: span 12; }
+.grid:is([data-testid=forecasting], [data-testid=comparison], [data-testid=backtesting], [data-testid=risk], [data-testid=robustness], [data-testid=provenance]) > .side { grid-column: span 12; flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+.grid:is([data-testid=forecasting], [data-testid=comparison], [data-testid=backtesting], [data-testid=risk], [data-testid=robustness], [data-testid=provenance]) > .side > * { flex: 1 1 320px; min-width: 0; }
+table.data span.stack { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+[data-testid=table-rb-per-asset] table.data th { white-space: normal; min-width: 9ch; }
+[data-testid=table-rb-per-asset] table.data th button.sort { white-space: normal; text-align: right; }
+[data-testid=table-rb-per-asset] table.data :is(th, td) { padding-left: var(--s2); padding-right: var(--s2); }

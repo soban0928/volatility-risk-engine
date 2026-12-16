@@ -1,0 +1,70 @@
+# Experiment A ("spec-10y"): models see only the most recent ten years.
+# This is the original project specification and carries the primary result.
+# Every value below is frozen by docs/SPECIFICATION.md. The only keys allowed
+# to differ from experiment_b.yaml are: experiment, description,
+# data.start_date and data.window_years.
+
+experiment: A
+description: "Spec-10y: data restricted to the ten years ending at the snapshot date."
+seed: 20261116
+
+data:
+  tickers: [SPY, XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, XLRE, XLC]
+  market_ticker: SPY
+  # The nine sector ETFs that exist throughout; used for cross-sectional features (F1).
+  cross_section_tickers: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  vix_ticker: "^VIX"
+  tbill_series: DTB3
+  start_date: null
+  window_years: 10
+  holdout_years: 2
+  outlier_abs_log_return: 0.20
+  # Frozen data snapshot read by every stage. Set after 'volengine snapshot create'.
+  snapshot_id: "20261117T001257Z-a6bcd8bb"
+
+target:
+  horizon: 5
+  annualisation: 252
+
+validation:
+  refit_every: 21
+  min_train_rows: 756
+  validation_tail: 252
+  window: expanding
+  rolling_rows: 1260
+
+models:
+  ewma_lambda: 0.94
+  ewma_init_rows: 22
+  ewma_burn_in: 66
+  garch_return_scale: 100.0
+  xgb:
+    max_depth: [2, 3, 4]
+    min_child_weight: [10, 50]
+    learning_rate: [0.03, 0.1]
+    subsample: 0.8
+    colsample_bytree: 0.8
+    max_rounds: 1000
+    early_stopping_rounds: 50
+    reselect_every: 252
+
+strategy:
+  asset: SPY
+  target_vol: 0.10
+  max_leverage: 1.5
+  execution_lag: 1
+  cost_bps: 1.0
+  borrow_spread_bps: 50.0
+  day_count: 360
+
+var:
+  level: 0.95
+  min_history: 250
+  hist_sim_window: 250
+
+bootstrap:
+  mean_block: 21
+  n_resamples: 10000
+
+paths:
+  artifacts_dir: artifacts

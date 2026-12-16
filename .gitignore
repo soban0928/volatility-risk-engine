@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Environments and tool caches
+.venv/
+venv/
+env/
+.env
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Generated research artifacts: raw data snapshots, features, predictions,
+# reports. Never committed (data licensing, size, reproducibility via manifest
+# hashes). Reports meant for review are copied into docs/ explicitly.
+artifacts/*
+!artifacts/.gitkeep
+
+# Data and model files anywhere else in the tree. The repository holds code,
+# configuration and documentation only.
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.ubj
+*.xgb
+
+# Logs and scratch output
+*.log
+/tmp/
+/scratch/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Synthetic demonstration build (volengine demo; docs/DEMO.md)
+/demo/
