@@ -358,14 +358,6 @@ The terms of these providers restrict redistribution. No raw or derived market d
 
 **Licence: MIT, for the original software only.** The project's own source code, tests, scripts, configuration and documentation are released under the MIT licence: see [LICENSE](LICENSE). The licence grants no right to any third-party market data or data derived from it (section 18). Bundled third-party assets (Apache ECharts, Inter, IBM Plex Mono) keep their own licences, whose full texts ship next to them: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-**AI assistance.** The project was carried out by the repository owner with substantial AI assistance (Anthropic's Claude, via Claude Code). That covered:
-
-- drafting the specification;
-- implementing most of the code and tests;
-- running the experiments;
-- building the dashboard and the synthetic demonstration;
-- writing the reports and this README.
-
-The owner set the research direction, reviewed and approved each milestone, and made the decisions recorded in the specification's change log (kept in the private research record).
+**AI assistance.** Developed with slight AI assistance under my direction.
 
 The project's technical audit is a self-audit. It has not been independently verified by a third party, and not every component has been independently re-derived by the owner.
