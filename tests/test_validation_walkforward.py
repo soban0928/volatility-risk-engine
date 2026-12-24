@@ -131,7 +131,10 @@ def test_truncated_data_gives_identical_forecasts(cfg, inputs, runs, cut):
     for run in runs:
         old = run.predictions[run.predictions["date"] <= end].reset_index(drop=True)
         new = short[run.model].predictions.reset_index(drop=True)
-        pd.testing.assert_frame_equal(old, new, check_exact=True)
+        # Truncation changes array sizes, and OpenBLAS (Linux) may round the last
+        # bits of least-squares fits differently for different sizes. A look-ahead
+        # leak would move forecasts far more than one part in 10^12.
+        pd.testing.assert_frame_equal(old, new, check_exact=False, rtol=1e-12, atol=0.0)
         old_nf = run.no_forecast[run.no_forecast["date"] <= end].reset_index(drop=True)
         pd.testing.assert_frame_equal(old_nf, short[run.model].no_forecast.reset_index(drop=True))
 
